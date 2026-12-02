@@ -1,0 +1,129 @@
+------- ARTHUP-14014 Documentation -------
+Possibility of closing:
+
+ARTHUP-11741    Generate state diagram via copilot and revision control it                           Jian, Qiuchi               Does it have to be a specific ticket    last updated 2025-06-13
+
+These have been moved to done:
+ARTHUP-12130    Create sequence diagram for ECARX display modules                                                          This is ECARX and                       last updated 2024-06-23
+ARTHUP-12005    [Safety] Add the details of startup routine test as part of SWAD                Sudarshan, Saurubh (asked)        We have documentation good enough        last updated 2024-12-03
+------- ARTHUP-13803 Nebula CONTAINER: Refactoring/Quality improvement stories. -----------------------------------------------------------------------------
+None
+
+
+------- ARTHUP-14178 Nebula CONTAINER: Increased/improved tests coverage -----------------------------------------------------------------------------------------
+To be investigated (2026-11-30)
+
+
+Possibility of closing:
+ARTHUP-12705	    [Prio High] spa2 DIM: De-Rating component testing                               Chmura, Jan         Are we not already testing this?
+ARTHUP-12385	    Integrate DTH and DSM "component/integration" tests                             Keshtegar, Mahdi    Last important update was 2024
+ARTHUP-11323	    Update saftey_display_pytest_on_target test suite                               Rasmus Lindy        This is ci, last important update was 2024, remove? Story is about that we need to trigger integration test manually.
+
+ARTHUP-10014	    Enable SPA3 test in VCC CI                                                      Erlandsson, Max     Is this valid since we are moving to VCC?
+ARTHUP-10188	    [SPA2] VCC CI dim&hud tests dry-runs                                            Aliendres, Jesús    Is this valid since we are moving to VCC?
+
+Possibility of keeping:
+ARTHUP-12707	    Timeout in test_dim_power_state is very large                                   Garsten, Jonas      Its still 4 sec, keep it?
+ARTHUP-11327	    Unit test for dsm main                                                          Jian, Qiuchi
+ARTHUP-11043	    Unit test for dth main                                                          Jian, Qiuchi
+ARTHUP-11818	    Clean up test/shared pytest and utils                                           Jian, Qiuchi
+ARTHUP-8844	        Verify VCC domain test status and incorporate in Acceptance Test story          Aliendres, Jesús
+
+Check
+ARTHUP-11725      Enable dth/dsm target test in gate                                                Jian, Qiuchi
+ARTHUP-10983      Enable unit test code coverage in gate                                            Jian, Qiuchi
+ARTHUP-11498      Improve pytest efficiency and stability                                           Jian, Qiuchi
+ARTHUP-11042      Reduce safety gate run time                                                       Jian, Qiuchi
+ARTHUP-10472      Build team rig - DHU 1.1                                                          Jian, Qiuchi
+ARTHUP-10309      [Pytest] Improve CI environment error handling.                                   Turgut, Ilker
+ARTHUP-9866       Gate test to verify 60 fps on DIM                                                 Jhonny karlsson     Easy fix but needed?
+ARTHUP-10023      [Pytest] Remove the ADB-Android relation from the display tests.                  Turgut, Ilker
+
+ARTHUP-11479      Add test in gate to guard against dependency                                      Jian, Qiuchi
+ARTHUP-11047	  [I2C Test] Create Pytest to trigger i2c test in CI                                Turgut,Ilker        Very lacking description, I can decide
+
+Keep:
+ARTHUP-11598	    Add unit tests for ALPNS hud.cpp                                                Rasmus Lindy        There are no unit tests for hud.cpp. old ticket but lets keep it.
+ARTHUP-11799	    UDS rtt python test                                                             Rasmus Lindy        There is no pytest for this
+
+
+These have been moved to done:
+ARTHUP-10327	                                                                                                         This is ECARX
+ARTHUP-11579	    Power Relay Pytest: DIM safe state test                                         Wiklund, Adam (asked)      Last important update was 2024, remove? Story is about we need a test checking safe state.)
+ARTHUP-11569	    Investigate if we have any robust test that VCC can use to verify their nucs    Wiklund, Adam  (asked)     Is this valid since we are moving to VCC?
+ARTHUP-11670	    Add integration test to HT test mapping                                         Wiklund, Adam (asked)
+ARTHUP-9809       [DSM] Add back test_dsm_link_speed_6gbps DSM Integration Test                     Wiklund, Adam (asked)
+
+These have been moved to a different Epic, post them here for documentation reason
+ARTHUP-14095/ARTHUP-11658	                      We have a test that test the threads, different is this story covers more
+ARTHUP-14095/ARTHUP-10422
+ARTHUP-14095/ARTHUP-9003
+
+
+
+------ ARTUP-14122 Saftey component improvements -------------------------------------------------------------------------------------------------
+Possibility of closing:
+ARTHUP-12187  SWRS-8399 QM display driver priority                                                  Thottingal Jayarajan, Arjun     Not been updated for long, remove?
+ARTHUP-12063 Create script to check that each SWRS is tested                                        Malin Eliasson                  Not needed since not requested for 2 years and the move to VCC
+
+Possibility of keeping:
+ARTHUP-11846 [Improvement optional] DTH: Refactor the dth to separate the configuration             Turgut, Ilker                   Is still valid and should be kept.
+
+
+------------------------------------------------------------------------------------------------------------------------------
+ARTHUP-12187        2024-01-17 10:02 — To Do        Not been updated for long, remove?
+ARTHUP-12063        2024-06-12 16:15 — To Do        Not needed since not requested for 2 years and the move to VCC
+ARTHUP-11846        2024-10-29 16:05 — To Do        Is still valid and should be kept.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Possibility of closing:
+ARTHUP-12705	        Chmura, Jan         Are we not already testing this?
+ARTHUP-12385	        Keshtegar, Mahdi    Last important update was 2024
+ARTHUP-11323	        Rasmus Lindy        This is ci, last important update was 2024, remove? Story is about that we need to trigger integration test manually.
+ARTHUP-11579	        Wiklund, Adam       Last important update was 2024, remove? Story is about we need a test checking safe state.)
+ARTHUP-11569	        Wiklund, Adam       Is this valid since we are moving to VCC?
+ARTHUP-10014	        Erlandsson, Max     Is this valid since we are moving to VCC?
+ARTHUP-10188	        Aliendres, Jesús    Is this valid since we are moving to VCC?
+
+Possibility of keeping:
+ARTHUP-12707	        Garsten, Jonas      Its still 4 sec, keep it?
+ARTHUP-11598	        Rasmus Lindy        There are no unit tests for hud.cpp. old ticket but lets keep it.
+ARTHUP-11799	        Rasmus Lindy        There is no pytest for this
+ARTHUP-11327	        Jian, Qiuchi
+ARTHUP-11043	        Jian, Qiuchi
+ARTHUP-11818	        Jian, Qiuchi
+ARTHUP-11670	        Wiklund, Adam
+ARTHUP-8844	            Aliendres, Jesús
+
+Check
+ARTHUP-11725           Jian, Qiuchi
+ARTHUP-10983           Jian, Qiuchi
+ARTHUP-11498           Jian, Qiuchi
+ARTHUP-11042           Jian, Qiuchi
+ARTHUP-10472           Jian, Qiuchi
+ARTHUP-10309           Turgut, Ilker
+ARTHUP-9866            Jhonny karlsson
+ARTHUP-10023           Turgut, Ilker
+ARTHUP-9809            Wiklund, Adam
+ARTHUP-11479           Jian, Qiuchi
+ARTHUP-11047	       Turgut,Ilker        Very lacking description, I can decide
+
+These have been moved to done:
+ARTHUP-10327	                                                                                                         This is ECARX
+
+These have been moved to a different Epic, post them here for documentation reason
+ARTHUP-14095/ARTHUP-11658	                      We have a test that test the threads, different is this story covers more
+ARTHUP-14095/ARTHUP-10422
+ARTHUP-14095/ARTHUP-9003

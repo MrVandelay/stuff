@@ -1,0 +1,12 @@
+
+Max request on other tests
+
+ReadHwRevision              Same as before
+LaunchDisplayStack
+IsGsmlLinkLocked
+ReadCsdType                 REads the display
+ReadCsdTypeFromRegister     Helper functions to read the display
+
+WaitForLinkLock
+ToString
+ToString

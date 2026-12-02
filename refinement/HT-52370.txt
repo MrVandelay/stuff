@@ -1,4 +1,4 @@
-Ok
+k
 
 So the idea is t get the temperature from the AD and log in to EEPROM.
 

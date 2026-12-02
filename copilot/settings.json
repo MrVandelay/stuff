@@ -1,0 +1,11 @@
+{
+  "github-enterprise.uri": "https://haleytek.ghe.com",
+  "github.copilot.advanced": {
+    "authProvider": "github-enterprise"
+  },
+  "chat.tools.terminal.autoApprove": {
+    "pdftotext": true,
+    "printf": true
+  },
+  "chat.viewSessions.orientation": "stacked"
+}

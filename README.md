@@ -1,8 +1,19 @@
+copilot
+CATS
 
+qnx build
+tmux
+laptop
+docker
+
+
+export UXC_VERSION='uxc10_wk5'
+
+slog2info | grep "display_stack_launcher"
 slog2info -WS | grep -E "Gustaf"
 slog2info -WS | awk '/Gustaf/{p=2} p>0{print; p--}'
 uds_toolkit -vv --doip 1205 --session EXTENDED -r 1205:192.168.1.1  read_data F186
-
+uds_toolkit --doip 1846 --session DEFAULT -r 1846:192.168.1.1 write_data F10A --data 5555555555
 cat /etc/sdboss/ht_doip_router/ht_doip_router_configuration.json
 uds_toolkit_ht_ref --doip 1841 read_data F12E
 ./nonhlos/vendor/tools/scripts/copy_build_artifacts.py nonhlos/vendor/haleytek/moose/comet.json nonhlos --out flashfiles_out && cd flashfiles_out && ./flash_qnx.shx && cd .. && fastboot reboot
@@ -33,10 +44,21 @@ SWUT Software Update Tool
 Q: How to buiild and  run unittest from cmake with target instead of running bin
 Q:
 
+# Repo sync
+
+repo init -u ssh://source-sync.haleytek.net/haleytek/manifest --mirror
+
+repo init -u ssh://source-sync.haleytek.net/haleytek/manifest_safety -b master -m ht_safety_qc8155_init.xml --reference ~/sources/haleytek-mirror
+repo init -u ssh://source-sync.haleytek.net/haleytek/manifest_safety -b master -m ht_safety_qc8255_init.xml --reference ~/sources/haleytek-mirror
+
+repo init -u ssh://source-sync.haleytek.net/haleytek/manifest -m ht_vcc/ht-qc8155-android15-vcc-init.xml --reference ~/sources/haleytek-mirror
+repo init -u ssh://source-sync.haleytek.net/haleytek/manifest -m ht_vcc/ht-qc8255-android15-vcc-init.xml --reference ~/sources/haleytek-mirror
+
 
 ## run specif test on linux
 ./tools/haleytek/docker-images/run.py --target safety
 build it:
+cmake --build --preset linux_x86-64 --target haleytek_led_utils_ut
  cmake --build build  --target haleytek_led_utils_ut
 Run it:
 ./build/components/safety-display/qm_common/libled/test/ut/haleytek_led_utils_ut
@@ -53,6 +75,10 @@ TYhen on target
 mount -o remount,rw /
 mv /tmp/dimd /usr/bin/dim_hud_d
 reset
+
+
+
+scp /home/fmoberg/sources/manifest-safety-8255/build/qnx7_aarch64le/components/safety-display/driver/BSHALP_COMMON_S3_CSD_DIM/display_stack_launcher/display_stack_launcher  root@198.19.60.204:/tmp/
 
 
 ## Code covarage on target:
@@ -135,7 +161,7 @@ Switches on box: on   '''
                      1234
 Set the settings to
                 linkspeed: 1000Mb/s as defined on the box as well
-                ipv4: 192.168.1.2
+                ipv4: 192.168.1.10
                 Netmask: 255.255.255.0
 
 sudo systemctl restart NetworkManager.service
@@ -145,7 +171,7 @@ Switches on box: on    ''
                      1234
 Set the settings to
                 linkspeed: ?Mb/s as defined on the box as well
-                ipv4: 198.19.60.2
+                ipv4: 198.19.60.10
                 Netmask: 255.255.252.0
 
 
@@ -255,7 +281,7 @@ make qnx-install
 
 ## Move binary files to QNX repo
     Copy binaries generated in the manifest-safety to comet repo
-    $(manifest-safety-8155) ./tools/haleytek/safety_test_tools/update_local_workspace.py -w ~/sources/haleytek-dhu-15/
+    $(manifest-safety-8155) ./tools/haleytek/safety_test_tools/update_local_workspace.py -w ~/sources/haleytek-spa3/
 
 # Build Comet QNX
     $ cd ~/sources/<comet-15/haleytek-dhu-15>
@@ -317,6 +343,8 @@ make qnx-install
 
     devicetek -l INFO  run-pytest --pytest-arg="--log-cli-level=INFO  -s -vv" --disable-file-logging --disable-dlt-logging ./tools/haleytek/platform/test/comet/display/tests/dim/test_dim_threads_status.py
 
+
+devicetek -l DEBUG  run-pytest --pytest-arg="-s -vv" --disable-file-logging --disable-dlt-logging tools
 ## Generate device_config.json
     devicetek -l DEBUG generate-config
 
@@ -405,7 +433,7 @@ $ source qnx_license_activation.sh
 Without docker
 
 ./tools/volvo/bin/src_builder/src_builder dhu10 all --android-target=moose_vcc_gas-gap_current-userdebug -j32  Dont work
-./tools/volvo/bin/src_builder/src_builder dhu10 qnx
+./tools/volvo/bin/src_builder/src_builder dhu10 qnx nonhlos image_fast
 
 
 
@@ -523,7 +551,7 @@ Just build test
 $ scp /home/fredrik/sources/haleytek-dhu-15/qnx/apps/qnx_ap/cvendor/haleytek/driver/display/prebuilts/display_dev_tools/bin/i2c_tool root@192.168.1.1:/tmp/
 $QNX# chmod +x /tmp/i2c_tool
 
-scp /home/fredrik/sources/manifest-safety-8155/build/qnx7_aarch64le/components/safety-display/display_dev_tools/kill_thread/kill_thread  root@192.168.1.1:/tmp/
+scp /home/fredrik/sources/manifest-safety-8155/build/
 
 To read a register:
 /tmp/i2c_tool r /dev/i2c5 0x68 0x02 0 1
@@ -570,3 +598,28 @@ When we push someting in tool/haleytek/platform/test/comet|asteroid|shared it wi
 
 That is executed when we push binary?? and or push to VCC
 
+
+CarWeaver
+
+request a computer Software and engineeing to be able to install shit on it
+
+Request CarWeaver
+        It will appear in company portal inside the  virtual machine
+
+
+
+Vad gjorts
+Install adb android-tools-adb docker picocom
+Add to groups dialout (serial) plugdev (adb) docker (docker)
+Add udev ruls for adb
+To download docker stuff az login --tenant d3a7f22c-46af-4a63-99d1-177a117b6c78
+    tenant is id for  haleytek_services_prod
+
+Added export qnx needed?
+Added .flexlm needed
+Install DLT Viewer
+
+
+
+
+slog2info | grep "Read UXC Revision:"

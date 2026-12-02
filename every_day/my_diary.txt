@@ -4,6 +4,16 @@
 4. Check Jira               x
 2. Check teams              x x
 3. Check mail               x x
+--------------------------------------------------------------------------------
+For bug waiting on 104929
+Doing some cleaning
+
+Update pytest
+new ticket
+
+
+--------------------------------------------------------------------------------
+
 
 Remember:
 Check with Jonas on follow my commit.
